@@ -154,7 +154,10 @@
   system.stateVersion = "25.05"; # Did you read the comment?
 
   # Framework + Linux sometimes benefit from disabling aggressive NVMe power states
-  boot.kernelParams = [ "nvme_core.default_ps_max_latency_us=5500" ];
+  boot.kernelParams = [
+    "nvme_core.default_ps_max_latency_us=5500"
+    "nvme.noacpi=1"
+  ];
 
   # Personal
   # Use the default NixOS kernel for laptop graphics/suspend stability.
