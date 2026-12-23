@@ -2,11 +2,11 @@
   "nodes": {
     "brave-nixpkgs": {
       "locked": {
-        "lastModified": 1797517442,
-        "narHash": "sha256-1pYHW7SMHDebvCFZ8Yd6PxRkVJo4Nbv58RYI0VJNGLA=",
+        "lastModified": 1797987143,
+        "narHash": "sha256-zKwBG43CAkDp+eXzWGTvM2bVGMykpnqlRjIh/9um5Qw=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "e64f77c0a3ddcabcbfea7776cf7737df9bfd8f36",
+        "rev": "fecad1098bcebbae80e4954b6fc1c8733a30027f",
         "type": "github"
       },
       "original": {
