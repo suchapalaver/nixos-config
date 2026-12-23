@@ -144,6 +144,29 @@ manually with:
 sudo nix-env --list-generations --profile /nix/var/nix/profiles/system
 ```
 
+## Infrastructure tools
+
+Home Manager installs OpenTofu as `tofu`. The regular system update refreshes
+it through Nixpkgs. For projects that require Terraform, use a project dev
+shell if it pins the CLI. Otherwise, from a clean, reviewed /etc/nixos checkout,
+use the Terraform package permitted by the system configuration.
+
+```bash
+tofu version
+CHECKPOINT_DISABLE=1 nix shell /etc/nixos#nixosConfigurations.nixos-dev.pkgs.terraform -c terraform version
+```
+
+Run `nix shell /etc/nixos#nixosConfigurations.nixos-dev.pkgs.terraform` from
+the project directory to keep Terraform on PATH until you exit that shell.
+This uses the checkout’s Nixpkgs pin. A first use after an update or garbage
+collection may require a local build. Keeping Terraform globally installed
+would incur that cost during system updates. A separate pin would add another
+refresh schedule for an occasional tool.
+
+Keep the two CLI names distinct. Installing OpenTofu does not migrate existing
+projects or their state. Follow the project's tooling and migration procedure
+before changing the CLI used for a shared backend.
+
 ## Contribution Workflow
 
 Use Conventional Commits for commit subjects and PR titles:
