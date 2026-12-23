@@ -30,17 +30,7 @@
                   "--disable-features=Vulkan,OutdatedBuildDetector,UseChromeOSDirectVideoDecoder --use-webgpu-adapter=opengles";
               };
             })
-            (final: prev: {
-              # nixpkgs' Rust hook forces system libraries, but foundry's
-              # recipe currently omits the ones used by its Rust dependencies.
-              foundry = prev.foundry.overrideAttrs (old: {
-                buildInputs = (old.buildInputs or [ ]) ++ [
-                  final.aws-lc
-                  final.rust-jemalloc-sys
-                  final.sqlite
-                  final.zstd
-                ];
-              });
+            (_final: prev: {
               pipx = prev.pipx.overridePythonAttrs (_old: {
                 doCheck = false;
               });
