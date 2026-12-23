@@ -73,6 +73,8 @@
     graphviz           # Graph visualization (from macOS Brewfile)
     plantuml           # UML diagrams (from macOS Brewfile)
     grpcurl            # gRPC CLI (from macOS Brewfile)
+    stdenv.cc          # Rust uses cc to link standalone binaries
+    pkg-config
     cmake              # Build system
     gnumake            # Make
 
@@ -373,7 +375,7 @@
       cb = "cargo build";
       cr = "cargo run";
       ct = "cargo test";
-      cc = "cargo check";
+      cch = "cargo check";
       cw = "cargo watch";
       cf = "cargo fmt";
       clippy = "cargo clippy -- -W clippy::pedantic";
