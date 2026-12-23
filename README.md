@@ -176,6 +176,47 @@ grep '^Exec=' ~/.local/share/applications/trezor-suite.desktop
 nix eval --raw /etc/nixos#nixosConfigurations.nixos-dev.pkgs.trezor-suite.version
 ```
 
+## Node.js profile migration
+
+Home Manager supplies Node.js, npm and npx. An older `nodejs_latest` installed
+through the user profile can take precedence after a system update. Run this
+one-time check as your normal user outside any project development shell.
+
+```bash
+nix profile list
+nix profile history
+readlink "$HOME/.local/state/nix/profiles/profile"  # profile-N-link identifies the current generation
+type -a node npm npx
+/etc/profiles/per-user/joseph/bin/node --version
+/etc/profiles/per-user/joseph/bin/npm --version
+/etc/profiles/per-user/joseph/bin/npx --version
+```
+
+Record the current user profile generation. Only if `nodejs_latest` is listed,
+its binaries take precedence, and all three managed tools work, run
+`nix profile remove nodejs_latest`. Keep `appimage-run` for the Cursor launcher
+and leave the global npm prefix in place.
+
+Open a fresh terminal outside any project and verify the tools.
+
+```bash
+type -a node npm npx
+node --version
+npm --version
+npx --version
+npm prefix -g
+command -v codex
+codex --version
+command -v appimage-run
+```
+
+The first three commands located by `type` should come from the managed user
+environment. Expect the npm prefix to be `$HOME/.npm-global` and Codex to run
+from that prefix. If the change breaks a tool, check `nix profile history`
+again. If there were no intervening changes, use `nix profile rollback --to N`
+with the recorded generation number and open a fresh terminal. A rollback
+changes the entire user profile, so review any later changes before reverting.
+
 ## Codex CLI
 
 Codex CLI is intentionally managed through the user npm prefix, not through
