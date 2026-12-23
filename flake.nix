@@ -30,11 +30,6 @@
                   "--disable-features=Vulkan,OutdatedBuildDetector,UseChromeOSDirectVideoDecoder --use-webgpu-adapter=opengles";
               };
             })
-            (_final: prev: {
-              pipx = prev.pipx.overridePythonAttrs (_old: {
-                doCheck = false;
-              });
-            })
           ];
         })
 
