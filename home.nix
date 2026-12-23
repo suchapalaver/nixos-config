@@ -36,20 +36,16 @@
     # Editors (Cursor will be installed separately as it's not in nixpkgs yet)
 
     # Terminal tools
-    starship
     zoxide             # Better cd
     eza                # Better ls
-    bat                # Better cat
     ripgrep            # Better grep
     fd                 # Better find
-    fzf                # Fuzzy finder
     jq                 # JSON processor
     yq                 # YAML processor
     httpie             # Better curl
     gh                 # GitHub CLI
     chezmoi            # Dotfile manager
     lazygit            # Git TUI
-    delta              # Better git diff
     just               # Task runner (from macOS Brewfile)
     watchexec          # File watcher (from macOS Brewfile)
     mdbook             # Documentation builder (from macOS Brewfile)
@@ -63,8 +59,6 @@
     procs              # Better ps
 
     # Development tools
-    direnv
-    tmux
     tree
     tldr               # Better man pages
     tokei              # Code statistics
@@ -76,7 +70,6 @@
     stdenv.cc          # Rust uses cc to link standalone binaries
     pkg-config
     cmake              # Build system
-    gnumake            # Make
 
     # Container & Kubernetes tools
     podman
@@ -101,7 +94,6 @@
     foundry            # Ethereum development toolkit (forge, cast, anvil, chisel)
 
     # GPG for commit signing
-    gnupg
     pinentry-gnome3
 
     # Secrets management

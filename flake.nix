@@ -33,7 +33,6 @@
           ];
         })
 
-        ./hardware-configuration.nix
         ./configuration.nix
 
         sops-nix.nixosModules.sops
