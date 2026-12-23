@@ -101,7 +101,7 @@
     sops
 
     # Infrastructure
-    terraform          # Infrastructure as Code (from macOS Brewfile)
+    opentofu           # Use the separate Terraform CLI on demand
     tailscale          # VPN (from macOS Brewfile)
 
     # Database tools
