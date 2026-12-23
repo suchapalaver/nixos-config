@@ -326,13 +326,16 @@
       size = 100000;
       save = 100000;
       path = "$HOME/.zsh_history";
-      ignoreDups = false;  # Keep duplicates for better predictions
+      ignoreDups = false;  # Keep repeats in history. fzf deduplicates search results.
       share = true;  # Share history between sessions immediately
     };
     
-    # Enhanced history settings
+    setOptions = [ "HIST_REDUCE_BLANKS" "HIST_VERIFY" ];
+
     historySubstringSearch = {
       enable = true;
+      searchUpKey = [ "^[[A" "^P" ];
+      searchDownKey = [ "^[[B" "^N" ];
     };
     
     shellAliases = {
@@ -402,7 +405,6 @@
       # Add paths
       export PATH="$HOME/.npm-global/bin:$PATH"
       export PATH="$HOME/.local/bin:$PATH"
-      export PATH="$HOME/.foundry/bin:$PATH"  # Foundry (forge, cast, anvil, chisel)
 
       # GPG TTY for commit signing (aligned with macOS)
       export GPG_TTY=$(tty)
@@ -414,15 +416,6 @@
       # programs.starship.enable / programs.direnv.enable (enableZshIntegration
       # defaults to true), so no manual `eval` is needed here.
 
-      # Enhanced history settings
-      setopt HIST_IGNORE_ALL_DUPS  # Delete old recorded entry if new entry is a duplicate
-      setopt HIST_SAVE_NO_DUPS     # Don't write duplicate entries in the history file
-      setopt HIST_REDUCE_BLANKS    # Remove superfluous blanks before recording entry
-      setopt HIST_VERIFY           # Don't execute immediately upon history expansion
-      setopt INC_APPEND_HISTORY    # Write to the history file immediately
-      setopt SHARE_HISTORY         # Share history between all sessions
-      setopt HIST_EXPIRE_DUPS_FIRST # Expire duplicate entries first when trimming history
-      
       # Better completion
       setopt COMPLETE_IN_WORD      # Complete from both ends of a word
       setopt ALWAYS_TO_END         # Move cursor to the end of a completed word
@@ -438,45 +431,9 @@
       ZSH_AUTOSUGGEST_USE_ASYNC=true
       ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
       
-      # Key bindings for history substring search
-      bindkey '^[[A' history-substring-search-up
-      bindkey '^[[B' history-substring-search-down
-      bindkey '^P' history-substring-search-up
-      bindkey '^N' history-substring-search-down
-      
       # Accept autosuggestion with right arrow
       bindkey '^ ' autosuggest-accept
       bindkey '^[[C' forward-char
-      
-      # Fuzzy history search with fzf
-      fzf-history-widget() {
-        local selected num
-        setopt localoptions noglobsubst noposixbuiltins pipefail no_aliases 2> /dev/null
-        selected=( $(fc -rl 1 | awk '{ cmd=$0; sub(/^[ \t]*[0-9]+\*?[ \t]+/, "", cmd); if (!seen[cmd]++) print $0 }' |
-          FZF_DEFAULT_OPTS="--height 40% --reverse --tiebreak=index --bind=ctrl-r:toggle-sort,ctrl-z:ignore $FZF_DEFAULT_OPTS --query=$LBUFFER" fzf) )
-        local ret=$?
-        if [ -n "$selected" ]; then
-          num=$selected[1]
-          if [ -n "$num" ]; then
-            zle vi-fetch-history -n $num
-          fi
-        fi
-        zle reset-prompt
-        return $ret
-      }
-      zle -N fzf-history-widget
-      bindkey '^R' fzf-history-widget
-      
-      # Better history
-      HISTSIZE=10000
-      SAVEHIST=10000
-      setopt HIST_IGNORE_DUPS
-      setopt HIST_IGNORE_SPACE
-      setopt SHARE_HISTORY
-      
-      # FZF keybindings
-      source ${pkgs.fzf}/share/fzf/key-bindings.zsh
-      source ${pkgs.fzf}/share/fzf/completion.zsh
       
       # Custom functions
       mkcd() {
@@ -721,7 +678,6 @@
     EDITOR = "nvim";
     VISUAL = "nvim";
     BROWSER = "brave";
-    TERMINAL = "alacritty";
     
     # Rust environment
     CARGO_HOME = "$HOME/.cargo";
