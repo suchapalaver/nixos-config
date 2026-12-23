@@ -38,7 +38,7 @@ sudo reboot
 ## Commands
 
 ```bash
-# Prepare and validate a coordinated system update
+# Preview a coordinated system update, then answer y to check and build
 update
 
 # Commit, push, and open the validated update PR
@@ -59,7 +59,7 @@ tree and broad updates never use live `switch`. Run a coordinated system update
 every 2-4 weeks:
 
 ```bash
-update                  # prepare system: branch, update, check, and build
+update                  # branch, update, preview, then confirm validation
 update-publish          # commit flake.lock, push, and open a PR
 # Review and squash-merge the PR.
 rebuild                 # fast-forward clean master and run nixos-rebuild boot
@@ -82,9 +82,28 @@ update-publish
 # Review and merge the PR, then run `rebuild` and reboot.
 ```
 
-The validation build intentionally happens before the lockfile is committed.
-The helper suppresses the otherwise expected dirty-tree warning only for those
-validation commands. Activation always happens from committed, clean `master`.
+### Review local builds before committing to an update
+
+`update` and `update-brave` preview the full system after updating `flake.lock`.
+Nix lists local builds and downloads separately, including size estimates when
+available. A shortlist highlights versioned derivations such as Terraform
+among generated system units. Check the full plan for unversioned packages.
+The plan can change as the store and caches change.
+
+At the prompt, type `y` to check and build or press Enter to pause on the
+update branch. With noninteractive input, preparation continues automatically.
+Use `update --preview` or `update-brave --preview` to always pause.
+
+```bash
+nixos-update preview    # inspect the current checkout without updating inputs
+nixos-update validate   # check and build the pending candidate
+update-publish          # repeat validation, then commit and open the PR
+```
+
+If the preview fails, inspect the error and retry `nixos-update preview`.
+To abandon a pending update, use `update-cancel` before publishing. It refuses
+to discard anything if changes other than the unstaged lockfile are present.
+A preview never counts as validation. Activation still requires clean `master`.
 
 ### What each stage means in NixOS
 
